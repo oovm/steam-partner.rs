@@ -1,6 +1,8 @@
-use std::fmt::{Display, Formatter};
-use std::str::FromStr;
-use reqwest::header::{HeaderValue, InvalidHeaderValue};
+use reqwest::header::{ACCEPT, CONTENT_TYPE, COOKIE, HeaderMap, HeaderValue, InvalidHeaderValue};
+use std::{
+    fmt::{Display, Formatter},
+    str::FromStr,
+};
 
 #[derive(Clone, Debug)]
 pub struct SteamPartner {
@@ -13,11 +15,7 @@ impl FromStr for SteamPartner {
     type Err = std::fmt::Error;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let mut empty = SteamPartner {
-            session_id: "".to_string(),
-            login_secure: "".to_string(),
-            publisher: 0,
-        };
+        let mut empty = SteamPartner { session_id: "".to_string(), login_secure: "".to_string(), publisher: 0 };
         for pair in s.split(';') {
             match pair.split_once('=') {
                 Some((key, value)) => match key {
@@ -41,6 +39,13 @@ impl FromStr for SteamPartner {
 }
 
 impl SteamPartner {
+    pub fn get_header(&self) -> Result<HeaderMap, InvalidHeaderValue> {
+        let mut headers = HeaderMap::new();
+        headers.insert(ACCEPT, HeaderValue::from_static("application/json"));
+        headers.insert(CONTENT_TYPE, HeaderValue::from_static("application/x-www-form-urlencoded; charset=UTF-8"));
+        headers.insert(COOKIE, self.get_cookies()?);
+        Ok(headers)
+    }
     pub fn get_cookies(&self) -> Result<HeaderValue, InvalidHeaderValue> {
         let s = format!(
             "sessionid={}; steamLoginSecure={}; requestedPrimaryPublisher={}",

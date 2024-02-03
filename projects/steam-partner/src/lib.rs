@@ -4,10 +4,14 @@
 #![doc(html_logo_url = "https://raw.githubusercontent.com/oovm/shape-rs/dev/projects/images/Trapezohedron.svg")]
 #![doc(html_favicon_url = "https://raw.githubusercontent.com/oovm/shape-rs/dev/projects/images/Trapezohedron.svg")]
 
+mod achievement;
 mod errors;
-mod statistics;
 mod partner;
+mod statistics;
 
-pub use crate::partner::SteamPartner;
-pub use crate::statistics::{SteamStatistics, SteamStatisticsRange};
-pub use crate::errors::{Error, Result};
+pub use crate::{
+    errors::{Error, Result},
+    partner::SteamPartner,
+    statistics::{SteamStatistics, SteamStatisticsRange},
+    achievement::{SteamAchievementTrace, SteamAchievement}
+};
