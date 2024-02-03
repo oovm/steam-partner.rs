@@ -1,11 +1,10 @@
 [package]
 name = "steam-player"
-publish = false
 version = "0.0.0"
 authors = ["Aster <192607617@qq.com>"]
-description = "..."
-repository = "https://github.com/oovm/sub_projects"
-documentation = "https://docs.rs/sub_projects"
+description = "Steam web api for players"
+repository = "https://github.com/oovm/steam-api.rs"
+documentation = "https://docs.rs/steam-player"
 readme = "readme.md"
 license = "MPL-2.0"
 edition = "2021"

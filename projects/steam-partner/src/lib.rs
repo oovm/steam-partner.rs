@@ -12,6 +12,6 @@ mod statistics;
 pub use crate::{
     errors::{Error, Result},
     partner::SteamPartner,
-    statistics::{SteamStatistics, SteamStatisticsRange},
-    achievement::{SteamAchievementTrace, SteamAchievement}
+    statistics::{SteamStatistic, SteamStatisticsRange},
+    achievement::{SteamAchievementTrace, SteamAchievement, SteamAchievementKind}
 };

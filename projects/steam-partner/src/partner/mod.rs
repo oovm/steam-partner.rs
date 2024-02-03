@@ -17,7 +17,7 @@ impl FromStr for SteamPartner {
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let mut empty = SteamPartner { session_id: "".to_string(), login_secure: "".to_string(), publisher: 0 };
         for pair in s.split(';') {
-            match pair.split_once('=') {
+            match pair.trim().split_once('=') {
                 Some((key, value)) => match key {
                     "sessionid" => empty.session_id = value.to_string(),
                     "steamLoginSecure" => empty.login_secure = value.to_string(),
@@ -48,8 +48,8 @@ impl SteamPartner {
     }
     pub fn get_cookies(&self) -> Result<HeaderValue, InvalidHeaderValue> {
         let s = format!(
-            "sessionid={}; steamLoginSecure={}; requestedPrimaryPublisher={}",
-            self.session_id, self.login_secure, self.publisher
+            "sessionid={};requestedPrimaryPublisher={};steamLoginSecure={};",
+            self.session_id, self.publisher, self.login_secure,
         );
         HeaderValue::from_str(&s)
     }

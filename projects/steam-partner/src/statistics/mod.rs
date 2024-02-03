@@ -10,8 +10,9 @@ use std::{
 };
 
 #[derive(Clone, Debug)]
-pub struct SteamStatistics {
-    pub id: u64,
+pub struct SteamStatistic {
+    /// **WARNING**: This ID shares the ID used for achievements. If there is a conflict, all achievements will be deleted.
+    pub statistic_id: u64,
     pub name: String,
     pub display: String,
     pub aggregated: bool,
@@ -25,10 +26,10 @@ pub enum SteamStatisticsRange {
     Decimal { min: Option<f64>, max: Option<f64>, default: Option<f64>, delta: Option<f64> },
 }
 
-impl SteamStatistics {
+impl SteamStatistic {
     pub fn make_body(&self, session_id: &str) -> Result<String, std::fmt::Error> {
         let mut out = format!("sessionid={session_id}");
-        write!(out, "&statid={}", self.id)?;
+        write!(out, "&statid={}", self.statistic_id)?;
         write!(out, "&apiname={}", self.name)?;
         write!(out, "&displayname={}", self.display)?;
         write!(out, "&aggregated={}", self.aggregated)?;

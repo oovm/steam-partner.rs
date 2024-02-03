@@ -1,10 +1,9 @@
 [package]
 name = "steam-partner"
-publish = false
 version = "0.0.0"
 authors = ["Aster <192607617@qq.com>"]
-description = "..."
-repository = "https://github.com/oovm/sub_projects"
+description = "Steam web api for partners"
+repository = "https://github.com/oovm/steam-api.rs"
 documentation = "https://docs.rs/sub_projects"
 readme = "readme.md"
 license = "MPL-2.0"
@@ -14,6 +13,8 @@ exclude = ["package.json", "tests/**"]
 [dependencies]
 serde_json = "1.0.113"
 reqwest = { version = "0.11", features = ["json"] }
+vdf-serde = "0.3.0"
+serde = { version = "1.0.196", features = ["derive"] }
 
 [dev-dependencies]
 tokio = { version = "1", features = ["full"] }
