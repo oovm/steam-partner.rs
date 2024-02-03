@@ -5,5 +5,9 @@
 #![doc(html_favicon_url = "https://raw.githubusercontent.com/oovm/shape-rs/dev/projects/images/Trapezohedron.svg")]
 
 mod errors;
+mod statistics;
+mod partner;
 
+pub use crate::partner::SteamPartner;
+pub use crate::statistics::{SteamStatistics, SteamStatisticsRange};
 pub use crate::errors::{Error, Result};
