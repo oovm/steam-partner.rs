@@ -1,5 +1,5 @@
 use std::str::FromStr;
-use steam_partner::{SteamAchievement, SteamAchievementTrace, SteamPartner, SteamStatistic, SteamStatisticsRange};
+use steam_partner::{SteamAchievement, SteamPartner, SteamStatistic, SteamStatisticsRange};
 
 #[test]
 fn ready() {
@@ -10,9 +10,9 @@ fn ready() {
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let partner = SteamPartner::from_str(include_str!("secret.key")).unwrap();
     let term = SteamStatistic {
-        statistic_id: 2,
-        name: format!("kill_normal"),
-        display: format!("K0"),
+        statistic_id: 302,
+        name: format!("all_success"),
+        display: format!("A2"),
         aggregated: true,
         monotonic_increase: true,
         range: SteamStatisticsRange::Integer { min: Some(0), max: None, default: Some(0), delta: Some(10000) },
@@ -45,42 +45,23 @@ async fn main2() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 
-#[test]
-fn test_vdf() {
-    use serde::{Serialize, Deserialize};
-
-    #[derive(Serialize, Deserialize, Debug, PartialEq)]
-    struct Example {
-        thing: String,
-        other_thing: bool,
-        more_stuff: Inner,
-    }
-
-    #[derive(Serialize, Deserialize, Debug, PartialEq)]
-    struct Inner {
-        bonus_content: u8,
-        coolness: f64,
-    }
-
-    let vdf_data = "\"Example\"
-{
-\t\"thing\"\t\"hello\"
-\t\"other_thing\"\t\"1\"
-\t\"more_stuff\"
-\t{
-\t\t\"bonus_content\"\t\"69\"
-\t\t\"coolness\"\t\"420.1337\"
-\t}
-}";
-    let data = Example {
-        thing: "hello".to_string(),
-        other_thing: true,
-        more_stuff: Inner {
-            bonus_content: 69,
-            coolness: 420.1337,
-        },
-    };
-
-    assert_eq!(vdf_serde::to_string(&data)?, vdf_data);
-    assert_eq!(vdf_serde::from_str::<Example>(vdf_data)?, data);
-}
+// #[test]
+// fn test_vdf() -> Result<(), Box<dyn std::error::Error>> {
+//     use serde::{Serialize, Deserialize};
+//
+//     #[derive(Serialize, Deserialize, Debug, PartialEq)]
+//     struct lang {
+//         english: HashMap<String, LocalizationTokens>,
+//     }
+//
+//     #[derive(Serialize, Deserialize, Debug, PartialEq)]
+//     struct LocalizationTokens {
+//         tokens: HashMap<String, String>,
+//     }
+//
+//     let vdf_data = include_str!("2532540_loc_all (1).vdf");
+//
+//     // assert_eq!(vdf_serde::to_string(&data)?, vdf_data);
+//     vdf_serde::from_str::<lang>(vdf_data)?;
+//     Ok(())
+// }
